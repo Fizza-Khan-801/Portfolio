@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizza Inayat Ali Khan — MERN Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EDEBE2;
+    --paper-dim: #E3E0D4;
+    --ink: #16261F;
+    --ink-soft: #4A5750;
+    --react-blue: #3E7CA6;
+    --react-blue-dim: #E8EFF3;
+    --node-slate: #2F3B52;
+    --node-slate-dim: #E7E9EE;
+    --mongo-green: #4C9A6C;
+    --mongo-green-dim: #E9F2EC;
+    --amber: #D8A23B;
+    --line: rgba(22,38,31,0.14);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:var(--ink); }
+  a{ color:inherit; }
+  img{max-width:100%; display:block;}
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  :focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- shell / grid ---------- */
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(237,235,226,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:16px; letter-spacing:0.01em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--react-blue); }
+  nav ul{ list-style:none; display:flex; gap:28px; }
+  nav a.navlink{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px;
+    text-decoration:none; color:var(--ink-soft); letter-spacing:0.02em;
+    padding-bottom:3px; border-bottom:1px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  nav a.navlink:hover{ color:var(--ink); border-color:var(--ink); }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    border:1px solid var(--ink); padding:8px 14px; border-radius:2px;
+    text-decoration:none; color:var(--ink);
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  .nav-links-mobile-hide{ display:flex; }
+  @media (max-width:720px){ .nav-links-mobile-hide{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:88px 0 40px;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; padding-top:56px; } }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px; letter-spacing:0.03em;
+  }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--ink-soft); display:inline-block; }
+
+  h1.hero-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.6rem); line-height:1.04; letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  h1.hero-title .accent{ color:var(--react-blue); }
+
+  .hero-sub{
+    font-size:16.5px; line-height:1.65; color:var(--ink-soft); max-width:46ch; margin-bottom:32px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+    padding:13px 22px; border-radius:2px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--line); }
+  .btn-ghost{ border:1px solid var(--ink); color:var(--ink); }
+  .btn-ghost:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--line); }
+
+  .hero-meta{ display:flex; gap:22px; flex-wrap:wrap; }
+  .hero-meta .item{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); }
+  .hero-meta .item b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- exploded stack (signature element) ---------- */
+  .stack{
+    position:relative;
+    display:flex; flex-direction:column; gap:22px;
+    padding:10px 0;
+  }
+  .layer{
+    position:relative;
+    border-radius:6px;
+    padding:22px 24px;
+    border:1px solid var(--line);
+    cursor:default;
+    transform: translateX(var(--offset,0)) translateY(0);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    opacity:0;
+    animation: settleIn .7s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .layer:nth-child(1){ animation-delay:.05s; }
+  .layer:nth-child(2){ animation-delay:.2s; }
+  .layer:nth-child(3){ animation-delay:.35s; }
+
+  @keyframes settleIn{
+    from{ opacity:0; transform: translateX(var(--offset,0)) translateY(-14px); }
+    to{ opacity:1; transform: translateX(var(--offset,0)) translateY(0); }
+  }
+
+  .layer:hover{ transform: translateX(calc(var(--offset,0) + 10px)); box-shadow:0 10px 26px rgba(22,38,31,0.12); }
+
+  .layer-react{ background:var(--react-blue-dim); --offset:0px; border-left:4px solid var(--react-blue); }
+  .layer-server{ background:var(--node-slate-dim); --offset:20px; border-left:4px solid var(--node-slate); }
+  .layer-mongo{ background:var(--mongo-green-dim); --offset:40px; border-left:4px solid var(--mongo-green); }
+
+  .layer-top{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:6px; }
+  .layer-tag{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .layer-react .layer-tag{ color:var(--react-blue); }
+  .layer-server .layer-tag{ color:var(--node-slate); }
+  .layer-mongo .layer-tag{ color:var(--mongo-green); }
+  .layer-name{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:17px; }
+  .layer-caption{ font-size:13px; color:var(--ink-soft); line-height:1.5; }
+  .stack-note{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-soft);
+    margin-top:6px; text-align:right; opacity:.75;
+  }
+
+  /* ---------- section scaffolding ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; flex-wrap:wrap; }
+  .section-num{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink-soft); }
+  h2.section-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-0.01em; }
+
+  /* ---------- profile ---------- */
+  .profile-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; }
+  @media (max-width:800px){ .profile-grid{ grid-template-columns:1fr; } }
+  .profile-text p{ font-size:16px; line-height:1.75; color:var(--ink-soft); margin-bottom:18px; }
+  .profile-text strong{ color:var(--ink); font-weight:600; }
+
+  .fact-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line); }
+  .fact{ display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); gap:16px; }
+  .fact-k{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); }
+  .fact-v{ font-size:14.5px; font-weight:500; text-align:right; }
+
+  /* ---------- experience: commit log ---------- */
+  .commit-log{ border-top:1px solid var(--line); }
+  .commit{
+    display:grid; grid-template-columns: 150px 1fr; gap:24px;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:640px){ .commit{ grid-template-columns:1fr; gap:8px; } }
+  .commit-meta{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); }
+  .commit-hash{ color:var(--amber); }
+  .commit-title{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:18px; margin-bottom:4px; }
+  .commit-org{ font-size:13px; color:var(--ink-soft); margin-bottom:14px; }
+  .commit ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .commit li{ font-size:14.5px; line-height:1.6; color:var(--ink-soft); padding-left:18px; position:relative; }
+  .commit li::before{ content:"+"; position:absolute; left:0; color:var(--mongo-green); font-family:'JetBrains Mono', monospace; font-weight:600; }
+
+  /* ---------- projects ---------- */
+  .projects{ display:flex; flex-direction:column; gap:22px; }
+  .project-card{
+    border:1px solid var(--line); border-radius:8px; padding:34px;
+    background: var(--paper-dim);
+    display:grid; grid-template-columns: 1fr 1.5fr; gap:32px;
+  }
+  @media (max-width:760px){ .project-card{ grid-template-columns:1fr; gap:18px; } }
+  .project-index{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); margin-bottom:10px; }
+  .project-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; margin-bottom:10px; }
+  .project-kind{ font-family:'JetBrains Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--react-blue); }
+  .project-desc ul{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+  .project-desc li{ font-size:14.5px; line-height:1.65; color:var(--ink-soft); padding-left:16px; border-left:2px solid var(--line); }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; padding:5px 10px;
+    border:1px solid var(--line); border-radius:20px; color:var(--ink-soft);
+  }
+
+  /* ---------- skills ---------- */
+  .skills-stack{ display:flex; flex-direction:column; gap:0; }
+  .skill-layer{ padding:26px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:start; }
+  @media (max-width:640px){ .skill-layer{ grid-template-columns:1fr; gap:10px; } }
+  .skill-layer-label{ display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; }
+  .swatch{ width:10px; height:10px; border-radius:50%; }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:9px; }
+  .skill-tags .tag{ background:var(--paper-dim); }
+
+  /* ---------- education ---------- */
+  .edu-card{ border:1px solid var(--line); border-radius:8px; padding:32px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+  .edu-name{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:19px; margin-bottom:6px; }
+  .edu-school{ font-size:14px; color:var(--ink-soft); }
+  .edu-gpa{ font-family:'JetBrains Mono', monospace; font-size:13px; border:1px solid var(--ink); padding:8px 16px; border-radius:2px; white-space:nowrap; }
+
+  /* ---------- footer / contact ---------- */
+  footer{ padding:90px 0 50px; border-top:1px solid var(--line); }
+  .footer-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2rem,4.5vw,3rem); letter-spacing:-0.01em; margin-bottom:26px; max-width:16ch; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:56px; }
+  .footer-links{ display:flex; flex-direction:column; gap:10px; }
+  .footer-links a{ font-family:'JetBrains Mono', monospace; font-size:14px; text-decoration:none; color:var(--ink-soft); transition:color .15s ease; }
+  .footer-links a:hover{ color:var(--ink); }
+  .footer-bottom{ display:flex; justify-content:space-between; padding-top:24px; border-top:1px solid var(--line); font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span>Fizza Khan</div>
+    <ul class="nav-links-mobile-hide">
+      <li><a class="navlink" href="#profile">01 · Profile</a></li>
+      <li><a class="navlink" href="#experience">02 · Experience</a></li>
+      <li><a class="navlink" href="#projects">03 · Projects</a></li>
+      <li><a class="navlink" href="#skills">04 · Skills</a></li>
+      <li><a class="navlink" href="Fizza_Khan_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:fizzaialikhan@gmail.com">Say hello</a>
+  </nav>
+</header>
+
+<main class="wrap hero">
+  <div>
+    <div class="eyebrow"><span class="rule"></span>MERN STACK DEVELOPER · FRONT-END FOCUSED · PUNJAB, PAKISTAN</div>
+    <h1 class="hero-title">Comfortable at <span class="accent">every layer</span> of the stack.</h1>
+    <p class="hero-sub">I'm Fizza — a MERN stack developer who's strongest on the front end but builds real React-to-MongoDB features, not just UI. Fresh out of a full-stack internship and an independent MERN chatbot build, looking for a team to grow with.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects →</a>
+      <a class="btn btn-ghost" href="https://github.com/Fizza-Khan-801" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="Fizza_Khan_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+    </div>
+    <div class="hero-meta">
+      <div class="item"><b>3 mo</b> internship at Brainyte</div>
+      <div class="item"><b>2</b> shipped full-stack projects</div>
+      <div class="item"><b>3.2</b> CGPA · BS Information Technology</div>
+    </div>
+  </div>
+
+  <div class="stack" aria-label="MERN stack, illustrated as three layers">
+    <div class="layer layer-react">
+      <div class="layer-top"><span class="layer-name">React</span><span class="layer-tag mono">what you see</span></div>
+      <div class="layer-caption">Responsive UI built from Figma mockups, HTML, CSS/SCSS and Tailwind — mobile-first, always.</div>
+    </div>
+    <div class="layer layer-server">
+      <div class="layer-top"><span class="layer-name">Node + Express</span><span class="layer-tag mono">what connects it</span></div>
+      <div class="layer-caption">REST APIs wired up to move data between the interface and the database, request in, response out.</div>
+    </div>
+    <div class="layer layer-mongo">
+      <div class="layer-top"><span class="layer-name">MongoDB</span><span class="layer-tag mono">where it lives</span></div>
+      <div class="layer-caption">Schemas and queries for storing real data — chat history, in the chatbot's case.</div>
+    </div>
+    <div class="stack-note">hover a layer</div>
+  </div>
+</main>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">01</span><h2 class="section-title">Profile</h2></div>
+    <div class="profile-grid">
+      <div class="profile-text">
+        <p>I build <strong>responsive interfaces with HTML, CSS and React</strong>, and I've got hands-on exposure to <strong>Node.js and MongoDB</strong> from taking a full-stack chatbot project from an empty repo to something that actually holds a conversation.</p>
+        <p>I like working across the stack rather than staying boxed into one layer — during my internship I picked up backend integration on top of frontend work, and that's the direction I want to keep growing in: a solid front-end developer who's genuinely useful in a full MERN team.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><span class="fact-k mono">LOCATION</span><span class="fact-v">Punjab, Pakistan</span></div>
+        <div class="fact"><span class="fact-k mono">EMAIL</span><span class="fact-v">fizzaialikhan@gmail.com</span></div>
+        <div class="fact"><span class="fact-k mono">PHONE</span><span class="fact-v">+92-311-9602888</span></div>
+        <div class="fact"><span class="fact-k mono">GITHUB</span><span class="fact-v">github.com/Fizza-Khan-801</span></div>
+        <div class="fact"><span class="fact-k mono">LINKEDIN</span><span class="fact-v">add your profile URL</span></div>
+        <div class="fact"><span class="fact-k mono">FOCUS</span><span class="fact-v">MERN, front-end leaning</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">02</span><h2 class="section-title">Experience</h2></div>
+    <div class="commit-log">
+      <div class="commit">
+        <div class="commit-meta">
+          <div><span class="commit-hash">●</span> on-site</div>
+          <div>3 months</div>
+        </div>
+        <div>
+          <div class="commit-title">Frontend Developer Intern</div>
+          <div class="commit-org">Brainyte</div>
+          <ul>
+            <li>Built responsive user interfaces using HTML, CSS and React, converting design mockups into functional, mobile-friendly pages.</li>
+            <li>Integrated Node.js-based backend components to support dynamic frontend functionality.</li>
+            <li>Collaborated with the development team in a fast-paced, on-site environment to deliver features on schedule across the internship.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">03</span><h2 class="section-title">Projects</h2></div>
+    <div class="projects">
+
+      <div class="project-card">
+        <div>
+          <div class="project-index mono">PERSONAL PROJECT</div>
+          <div class="project-title">AI Chatbot <span style="color:var(--ink-soft); font-weight:400; font-size:16px;">— Dummy GPT Clone</span></div>
+          <div class="project-kind mono">full-stack · MERN</div>
+        </div>
+        <div class="project-desc">
+          <ul>
+            <li>Developed a conversational chatbot web app replicating core GPT-style chat functionality, front to back.</li>
+            <li>Designed and integrated a REST API to handle request/response communication between frontend and backend.</li>
+            <li>Built and connected a MongoDB database to store and retrieve chat data, with backend logic implemented end-to-end.</li>
+          </ul>
+          <div class="tag-row" style="margin-bottom:16px;">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">REST API</span>
+          </div>
+          <div style="display:flex; gap:18px;">
+            <a class="mono" style="font-size:12px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--ink);" href="https://github.com/Fizza-Khan-801" target="_blank" rel="noopener">View code ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-index mono">FINAL YEAR PROJECT</div>
+          <div class="project-title">Multi-Layer Skin Cancer Detection <span style="color:var(--ink-soft); font-weight:400; font-size:16px;">&amp; Localization</span></div>
+          <div class="project-kind mono">deep learning · python</div>
+        </div>
+        <div class="project-desc">
+          <ul>
+            <li>Built a deep learning model in Python to detect and localize skin cancer across multiple image layers.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">04</span><h2 class="section-title">Skills</h2></div>
+    <div class="skills-stack">
+      <div class="skill-layer">
+        <div class="skill-layer-label"><span class="swatch" style="background:var(--react-blue)"></span>Front-end</div>
+        <div class="skill-tags">
+          <span class="tag">HTML</span><span class="tag">CSS / SCSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-layer">
+        <div class="skill-layer-label"><span class="swatch" style="background:var(--node-slate)"></span>Back-end</div>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span><span class="tag">REST API</span>
+        </div>
+      </div>
+      <div class="skill-layer">
+        <div class="skill-layer-label"><span class="swatch" style="background:var(--mongo-green)"></span>Data</div>
+        <div class="skill-tags">
+          <span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-layer">
+        <div class="skill-layer-label"><span class="swatch" style="background:var(--amber)"></span>Working style</div>
+        <div class="skill-tags">
+          <span class="tag">Problem-Solving</span><span class="tag">Debugging</span><span class="tag">Cross-Team Collaboration</span><span class="tag">Responsive Design</span><span class="tag">Communication</span><span class="tag">Active Listening</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">05</span><h2 class="section-title">Education</h2></div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Bachelor of Information Technology</div>
+        <div class="edu-school">Riphah International University, Faisalabad</div>
+      </div>
+      <div class="edu-gpa mono">CGPA 3.2</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-title">Let's build the next layer together.</div>
+      <div class="footer-links">
+        <a href="mailto:fizzaialikhan@gmail.com">fizzaialikhan@gmail.com</a>
+        <a href="tel:+923119602888">+92 311 9602888</a>
+        <a href="https://github.com/Fizza-Khan-801" target="_blank" rel="noopener">github.com/Fizza-Khan-801</a>
+        <a href="Fizza_Khan_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF) ↓</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Fizza Inayat Ali Khan — Front-End Developer</span>
+      <span>Built with React, Node, Express, MongoDB — and this page, with plain HTML/CSS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
